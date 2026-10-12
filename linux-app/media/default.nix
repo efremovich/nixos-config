@@ -1,8 +1,10 @@
 { pkgs, ... }:
 {
+  imports = [ ./mpv.nix ];
+
   home.packages = with pkgs; [
     imv
-    mpv
+    # mpv ставится модулем programs.mpv (см. ./mpv.nix) — он обёрнут вместе со скриптами
     ffmpeg
     ffmpegthumbnailer
     mediainfo

@@ -130,9 +130,9 @@ environment {
     // CLUTTER Applications
     CLUTTER_BACKEND "wayland"
 
-    // Performance
-    VDPAU_DRIVER "va_gl"
-    LIBVA_DRIVER_NAME "iHD"
+    // VAAPI-драйвер libva подбирает сам по PCI-id (radeonsi/iHD/nvidia).
+    // Хардкод LIBVA_DRIVER_NAME "iHD" ломает не-Intel хосты:
+    // на AMD va_openDriver() возвращает -1 и декодирование уходит в софт.
 }
 
 spawn-at-startup "bash" "-c" "sleep 15 && ~/.nix-profile/bin/wl-paste --watch cliphist store"
