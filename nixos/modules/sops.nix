@@ -40,6 +40,11 @@
     ] (_: {
       owner = user;
       mode = "0400";
-    });
+    }) // {
+      sqlmux_config = {
+        owner = user;
+        mode = "0400";
+      };
+    };
   };
 }

@@ -2,6 +2,7 @@
   imports = [
     ../profiles/common.nix
     ../profiles/desktop.nix
+    ./appimage.nix
     ./audio.nix
     ./bluetooth.nix
     ./devtools.nix

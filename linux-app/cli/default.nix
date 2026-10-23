@@ -8,6 +8,7 @@
     ./ranger.nix
     ./git.nix
     ./k9s.nix
+    ./sqlmux.nix
     ./nix-tools.nix
     ./utils.nix
   ];

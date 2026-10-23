@@ -20,8 +20,20 @@ in {
         ${niri-bin} msg action power-off-monitors
       '';
 
-      before-sleep = pkgs.writeShellScript "before-sleep" ''
-        ${loginctl} lock-session
+      ac-online = pkgs.writeShellScript "ac-online" ''
+        for p in /sys/class/power_supply/*; do
+          [ "$(cat "$p/type" 2>/dev/null)" = "Mains" ] || continue
+          [ "$(cat "$p/online" 2>/dev/null)" = "1" ] && exit 0
+        done
+        exit 1
+      '';
+
+      # Автоматический сон по простою — только от батареи.
+      # На десктопе без Mains-источника поведение прежнее (сон срабатывает).
+      # --no-block обязателен: с -w systemctl suspend блокирует event loop
+      # swayidle, и before-sleep выполнился бы только после resume.
+      suspend-if-battery = pkgs.writeShellScript "suspend-if-battery" ''
+        ${ac-online} || ${systemctl} --no-block suspend
       '';
     in
     {
@@ -37,12 +49,14 @@ in {
         }
         {
           timeout = sleep-timeout;
-          command = "${systemctl} suspend";
+          command = suspend-if-battery.outPath;
         }
       ];
       events = {
         lock = lock-session.outPath;
-        before-sleep = before-sleep.outPath;
+        # swaylock -f возвращается только после захвата ext-session-lock,
+        # поэтому -w удерживает delay-ингибитор до реальной блокировки сессии.
+        before-sleep = lock-session.outPath;
         after-resume = "${pkgs.mako}/bin/makoctl reload || true";
       };
       systemdTargets = [ "niri.service" ];

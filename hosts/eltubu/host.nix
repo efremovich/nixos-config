@@ -2,6 +2,13 @@
 { user, ... }:
 {
 
+  # Крышка: сон только от батареи; от сети и в доке/с внешним монитором — не спать.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "suspend";
+    HandleLidSwitchExternalPower = "ignore";
+    HandleLidSwitchDocked = "ignore";
+  };
+
   virtualisation.docker.enable = true;
   services = {
     getty.autologinUser = user;
