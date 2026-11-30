@@ -23,6 +23,7 @@
     gc = "git commit";
     gp = "git push";
 
+    p7s = "openssl x509 -noout -subject -issuer -dates -serial -fingerprint -in";
     ".." = "cd ..";
   };
 }

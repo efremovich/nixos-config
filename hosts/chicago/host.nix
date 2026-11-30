@@ -7,10 +7,7 @@
   services = {
     v2raya.enable = true;
     hasp.enable = true;
+    wireguard-wg0.enable = true;
     ideco.enable = true;
-    kesl = {
-      enable = true;
-      adminUser = "efremov";
-    };
   };
 }

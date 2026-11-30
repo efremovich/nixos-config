@@ -7,7 +7,7 @@ in
 
   config = lib.mkIf cfg.enable {
     sops.secrets.wg0 = {
-      sopsFile = ../../secrets/wg0.conf;
+      sopsFile = ../../secrets/wg0-${config.networking.hostName}.conf;
       format = "binary";
       owner = "root";
       mode = "0400";

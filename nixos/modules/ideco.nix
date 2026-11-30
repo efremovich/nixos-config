@@ -41,8 +41,7 @@ in
 
     installerHash = lib.mkOption {
       type = lib.types.str;
-      # sha256 (hex) of https://91.239.5.53/lk/IdecoClient.sh, version 22.6.1060.0.
-      # Update: curl -ksS -o /tmp/IdecoClient.sh <url> && sha256sum /tmp/IdecoClient.sh
+      # Update: curl -ksS -o /tmp/IdecoClient.sh https://91.239.5.53/lk/IdecoClient.sh && sha256sum /tmp/IdecoClient.sh
       # Empty disables integrity check (NOT recommended).
       default = "6d6c1b8e95de50e8191f2b01cab1af84f744183aead885fa75f125d4b8a2215a";
       description = "SHA256 (hex) of the IdecoClient installer. Verified before execution.";

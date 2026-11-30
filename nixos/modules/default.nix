@@ -13,7 +13,7 @@
     ./home-manager.nix
     ./ideco.nix
     ./kernel.nix
-    ./kesl.nix
+    ./kesl-cleanup.nix
     ./linux-app.nix
     ./locale.nix
     ./mako.nix

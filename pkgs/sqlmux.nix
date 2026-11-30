@@ -4,17 +4,17 @@
   fetchFromGitHub,
 }:
 let
-  version = "0.6.1";
+  version = "0.7.0-unstable-2026-11-28";
 in
 buildGoModule {
   pname = "sqlmux";
   inherit version;
 
   src = fetchFromGitHub {
-    owner = "kackerx";
+    owner = "efremovich";
     repo = "sqlmux";
-    rev = "v${version}";
-    hash = "sha256-bwENK8KsE6lV03Xv0/96ZuQaVXnw2BW3cXtuBWLqrhs=";
+    rev = "58edd6623c7ebc49780a2286e0e616fc709e87c9";
+    hash = "sha256-g+Ug4ksjTAfLhF4PvvNxrN3E5TdBVMhSQxMfE0NtV7I=";
   };
 
   subPackages = [ "cmd/sqlmux" ];
@@ -25,11 +25,11 @@ buildGoModule {
     "-X main.version=v${version}"
   ];
 
-  vendorHash = "sha256-pOsM3Azu7rBRBSQUbmlNtYRAGpB+GkwObioKrfm54aw=";
+  vendorHash = "sha256-myRwEdvsGiwz/RtcRXAFdbkYAzZ1Egi9pwJYRsyfn8g=";
 
   meta = {
     description = "tmux-style terminal database client with Vim keybindings";
-    homepage = "https://github.com/kackerx/sqlmux";
+    homepage = "https://github.com/efremovich/sqlmux";
     license = lib.licenses.mit;
     mainProgram = "sqlmux";
   };

@@ -1,4 +1,4 @@
-{
+{ pkgs, ... }: {
   services.mako = {
     enable = true;
     settings = {
@@ -34,5 +34,32 @@
       default-timeout=2000
       group-by=category
       ";
+  };
+
+  # mako должен работать постоянно, а не через D-Bus активацию: иначе
+  # dbus-broker выставляет OOMScoreAdjust=200 и systemd-oomd убивает его
+  # при давлении по памяти (чаще всего после suspend/resume). Firefox после
+  # перезапуска mako держит «протухшее» D-Bus-соединение и молча перестаёт
+  # слать уведомления (Telegram/blueman переподключаются — поэтому работают).
+  systemd.user.services.mako = {
+    Unit = {
+      Description = "mako notification daemon";
+      Documentation = [ "man:mako(1)" ];
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+      ConditionEnvironment = "WAYLAND_DISPLAY";
+    };
+    Service = {
+      Type = "dbus";
+      BusName = "org.freedesktop.Notifications";
+      ExecStart = "${pkgs.mako}/bin/mako";
+      ExecReload = "${pkgs.mako}/bin/makoctl reload";
+      Restart = "always";
+      RestartSec = 2;
+      OOMScoreAdjust = -500;
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
   };
 }

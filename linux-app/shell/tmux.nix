@@ -6,9 +6,6 @@
     mouse = true;
     escapeTime = 0;
     keyMode = "vi";
-    # screen-256color заставляет tmux рендерить SGR-italic как standout
-    # (\e[7m, tty_set_italics в tty.c): курсивные блоки omp (thinking, заголовок
-    # сессии) превращаются в тёмные плашки. tmux-256color — без этой подмены.
     terminal = "tmux-256color";
     extraConfig = ''
       set -as terminal-features ",alacritty*:RGB"
@@ -17,7 +14,7 @@
       # OSC 11 не отвечает, когда у сессии нет клиента (detached) — omp тогда
       # падает в тёмный слот темы. Держим фолбэк в глобальном env сервера,
       # чтобы его видели все панели, включая созданные до attach.
-      set-environment -g COLORFGBG "${colorfgbg}"
+      # set-environment -g COLORFGBG "${colorfgbg}"
       set -g detach-on-destroy off # don't exit from tmux when closing a session
       set -g set-titles on
       set -g set-titles-string "#S: #W"

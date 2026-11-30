@@ -20,6 +20,7 @@
     sqlite
     sqlite.dev
     inetutils
+    dmidecode
   ];
 
   environment.variables.PKG_CONFIG_PATH =
