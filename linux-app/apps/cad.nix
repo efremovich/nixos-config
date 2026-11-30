@@ -7,7 +7,7 @@ in
   config = lib.mkIf enable {
     home.packages = with pkgs; [
       freecad
-      orca-slicer
+      (pkgs.callPackage ../../pkgs/orca-slicer.nix { })
     ];
   };
 }
