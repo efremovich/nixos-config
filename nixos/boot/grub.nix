@@ -3,7 +3,7 @@
     loader = {
       grub = {
         enable = true;
-        device = "/dev/disk/by-id/ata-GALAX_TA1D0120A_FF36078118F600701964";
+        device = "/dev/disk/by-uuid/87698590-37f1-44b4-94d8-ceeab34c72aa";
         useOSProber = true;
       };
     };

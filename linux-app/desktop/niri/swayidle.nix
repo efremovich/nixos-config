@@ -1,7 +1,9 @@
 # Ref: https://github.com/hallettj/home.nix/blob/main/home-manager/features/niri/swayidle.nix
 { pkgs, lib, ... }:
-let niri-bin = "${pkgs.niri}/bin/niri";
-in {
+let
+  niri-bin = "${pkgs.niri}/bin/niri";
+in
+{
   home.packages = with pkgs; [ swaylock ];
   services.swayidle =
     let

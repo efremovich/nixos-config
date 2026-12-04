@@ -43,7 +43,7 @@ in
       type = lib.types.str;
       # Update: curl -ksS -o /tmp/IdecoClient.sh https://91.239.5.53/lk/IdecoClient.sh && sha256sum /tmp/IdecoClient.sh
       # Empty disables integrity check (NOT recommended).
-      default = "6d6c1b8e95de50e8191f2b01cab1af84f744183aead885fa75f125d4b8a2215a";
+      default = "d673620bcbfc0415cc5bb473fb7ca0c8d32993d6a4c7f1276616b9246604c81f";
       description = "SHA256 (hex) of the IdecoClient installer. Verified before execution.";
     };
 
